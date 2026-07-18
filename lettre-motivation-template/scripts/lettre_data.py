@@ -45,10 +45,9 @@ LETTRE = {
         "votre entière disposition pour tout complément d'information. Vous trouverez "
         "ci-joint mon curriculum vitae.",
     ],
-    # ---- Formule de politesse (2 lignes) ----
+    # ---- Formule de politesse (1 ligne : suite directe après la virgule) ----
     "formule": [
-        "Je vous prie d'agréer, Monsieur le Directeur,",
-        "l'assurance de ma considération distinguée.",
+        "Je vous prie d'agréer, Monsieur le Directeur, l'assurance de ma considération distinguée.",
     ],
     # ---- Signature (nom dactylographié) ----
     "signature_nom": "KAKESA MUDIMBA Emmanuel-Dieudonné",

@@ -78,10 +78,10 @@ if ph:
 pdf.set_y(max(pdf.get_y(), exp_bottom + 4 + 22))
 pdf.ln(10)
 
-# ---------- Objet ----------
+# ---------- Concerne (multi_cell largeur = bloc expéditeur 95mm, retour auto) ----------
 pdf.set_font("DJ", "B", 11)
 pdf.set_text_color(*NAVY)
-pdf.cell(0, 6, "Objet : " + L.LETTRE["objet"], new_x="LMARGIN", new_y="NEXT")
+pdf.multi_cell(95, 6, "Concerne : " + L.LETTRE["objet"], new_x="LMARGIN", new_y="NEXT")
 pdf.set_text_color(*BLACK)
 pdf.ln(4)
 

@@ -89,7 +89,7 @@ def build_body():
         f'<w:tc><w:tcPr><w:tcW w:w="4252" w:type="dxa"/><w:vAlign w:val="top"/></w:tcPr>{cell_dest}</w:tc>'
         '</w:tr></w:tbl>'
     )
-    b.append(para("Objet : " + L.LETTRE["objet"], bold=True, color=NAVY, after=160))
+    b.append(para("Concerne : " + L.LETTRE["objet"], bold=True, color=NAVY, after=160))
     b.append(para(L.LETTRE["salutation"], after=120))
     for p in L.LETTRE["corps"]:
         b.append(para(p, after=160))

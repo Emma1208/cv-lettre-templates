@@ -66,3 +66,7 @@ haut-droit à 16 mm, colonne texte rétrécie à droite sous la photo (pas de re
 Partir de `cv_data.py` comme base : copier le dossier, éditer les listes `parcours` et
 `competences` pour ne garder que ce qui sert le poste visé, ajuster l'objectif, garder
 le même template. Ne jamais inventer de données : ne réordonner/filtrer que le réel.
+Recette détaillée (suffixage des fichiers, évitement d'écrasement) :
+voir `references/candidature-ciblee.md` du skill lettre-motivation-template.
+⚠️ L'injecteur `inject_photo_pdf.py` écrase le PDF de base (src=out) : pour une
+variante, copier le script et changer `src`/`out` vers `..._ENSEIGNANT.pdf`.

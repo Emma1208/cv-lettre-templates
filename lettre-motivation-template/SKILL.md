@@ -16,8 +16,10 @@ l'improviseer. Detail des coordonnees et points de controle dans
    alignee en haut). Utiliser deux cellules/minipages cote a cote, PAS l'une
    sous l'autre.
 2. **Sous le nom** (toujours a gauche) : adresse, tel, email de l'expediteur.
-3. **Destinataire** : EN-DESSOUS du bloc expediteur, aligne a DROITE (pas a
-   gauche, pas sur la meme ligne que la date). lignes ligne1/2/3.
+3. **Destinataire** : EN-DESSOUS du bloc expediteur, **bloc positionné à DROITE**
+   (pas à gauche, pas sur la meme ligne que la date) MAIS le **texte aligné à
+   GAUCHE** (les lignes ligne1/2/3 commencent à gauche du bloc, non collées au
+   bord droit). Etat final validé par l'utilisateur.
 4. **Objet :** (navy gras), pleine largeur.
 5. **Formule d'appel** (salutation, ex. "Monsieur le Directeur,") : AU-DESSUS du
    corps, DONC SOUS l'Objet. ORDRE = Objet -> Salutation -> Corps. Ne JAMAIS
@@ -40,10 +42,16 @@ l'improviseer. Detail des coordonnees et points de controle dans
 PITFALLS (erreurs deja faites, a ne plus reproduire) :
 - ❌ Date sous le nom / destinataire sur la meme ligne que l'expediteur.
 - ❌ Salutation placee au-dessus de l'Objet (ordre Salut->Objet->Corps).
-- ❌ Destinataire a gauche. Tout le bloc destinataire est a DROITE.
+- ❌ Destinataire a gauche. Le BLOC destinataire reste a DROITE (mais le texte
+  dedans est aligné a GAUCHE — nuance finale validée).
 - ❌ Oublier de changer `signature_nom` en meme temps que `expediteur` quand on
   remplace l'identite : la signature est un champ SEPARE (verif : plus aucune
   trace de l'ancienne identite dans le PDF/DOCX apres generation).
+- ❌ Variantes ciblées qui écrasent le template de base : quand on crée une
+  version ciblée (ex. enseignant), utiliser des fichiers séparés
+  (`*_enseignant.py` + sortie `..._ENSEIGNANT.pdf/.docx`) et pointer le champ
+  `OUT`/l'import dessus, SINON `make_*` réécrit le PDF de base. Voir
+  `references/candidature-ciblee.md`.
 
 ## Orthographe & accents (OBLIGATOIRE avant sauvegarde)
 Le corps de lettre doit toujours être en français correct, AVEC accents :
@@ -66,6 +74,8 @@ Tous les fichiers vivent dans `/root/lettre_motivation/` :
    (ligne1/2/3), salutation, objet, corps (liste de paragraphes), formule (2 lignes),
    signature_nom. Champs optionnels : `signature_image` (png signature manuscrite),
    `photo` (jpg, coin haut-droite pour assortir au CV).
+   - Pour une variante ciblée (ex. enseignant) SANS écraser le template :
+     voir `references/candidature-ciblee.md`.
 2. `cd /root/lettre_motivation && python3 make_lettre_pdf.py`
 3. `cd /root/lettre_motivation && python3 make_lettre_docx.py`
 4. Le .tex se compile cote utilisateur : `pdflatex LETTRE_MOTIVATION.tex`.
